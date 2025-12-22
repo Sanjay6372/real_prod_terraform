@@ -1,6 +1,6 @@
 trigger:
-- mains
-- devs
+- main
+- dev
 
 stages:
 - stage: prod
