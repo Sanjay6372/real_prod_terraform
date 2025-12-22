@@ -30,8 +30,8 @@ stages:
     - script: |
         cd ENV/dev
         terraform init -reconfigure
-        terraform plan -out=tfplan
-        terraform apply -auto-approve tfplan
+        terraform plan 
+        terraform apply -auto-approve 
       displayName: Terraform Apply DEV
 
 # =========================
@@ -59,10 +59,10 @@ stages:
           - script: |
               cd ENV/prod
               terraform init
-              terraform plan -out=tfplan
+              terraform plan 
             displayName: Terraform Plan PROD
 
           - script: |
               cd ENV/prod
-              terraform apply -auto-approve tfplan
+              terraform apply -auto-approve 
             displayName: Terraform Apply PROD
