@@ -1,1 +1,1 @@
-dev-groupname = "sanjay=prod"
+prod-groupname = "sanjay=prod"
