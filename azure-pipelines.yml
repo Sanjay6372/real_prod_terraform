@@ -15,7 +15,6 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'init'
-        commandOptions: '--auto-approve'
         backendAzureRmUseEntraIdForAuthentication: false
         backendServiceArm: 'Azure subscription 1(0812527d-6554-4e12-bd94-b5506834f83c)'
         backendAzureRmOverrideSubscriptionID: '0812527d-6554-4e12-bd94-b5506834f83c'
