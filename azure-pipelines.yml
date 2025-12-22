@@ -25,6 +25,7 @@ stages:
         terraformVersion: 'latest'
 
     - script: |
+        export ARM_USE_MSI=true
         cd ENV/dev
         terraform init -reconfigure
         terraform plan 
@@ -54,6 +55,7 @@ stages:
               terraformVersion: 'latest'
 
           - script: |
+              export ARM_USE_MSI=true
               cd ENV/prod
               terraform init -reconfigure
               terraform plan 
