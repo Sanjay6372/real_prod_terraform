@@ -1,4 +1,4 @@
-module "resourcegroup" {
+module "resourcegroup-prod" {
   source  = "../modules/resource"
   any1    = var.prod-groupname
 }
