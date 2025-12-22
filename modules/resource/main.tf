@@ -1,4 +1,4 @@
 resource "azurerm_resource_group" "example" {
-name     = "example-resources"
-location = "West US2"
+  name     = var.any1
+  location = "westus2"
 }
