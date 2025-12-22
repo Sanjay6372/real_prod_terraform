@@ -1,8 +1,11 @@
 trigger:
-- main
+- mains
+- devs
 
 stages:
-- stage: all
+- stage: prod
+  displayName: Deploy STAGE
+  condition: eq(variables['Build.SourceBranchName'], 'prod')
   jobs:
   - job: terraform_validate
     pool:
@@ -21,6 +24,33 @@ stages:
         backendAzureRmStorageAccountName: 'terraformstates24'
         backendAzureRmContainerName: 'prod'
         backendAzureRmKey: 'prod.terraform.tfstate'
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'apply'
+        environmentServiceNameAzureRM: 'Azure subscription 1(0812527d-6554-4e12-bd94-b5506834f83c)'
+
+- stage: dev
+  displayName: Deploy DEV
+  condition: eq(variables['Build.SourceBranchName'], 'dev')
+  jobs:
+  - job: terraform_validate
+    pool:
+      name: mypool
+    steps:
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        backendAzureRmUseEntraIdForAuthentication: false
+        backendServiceArm: 'Azure subscription 1(0812527d-6554-4e12-bd94-b5506834f83c)'
+        backendAzureRmOverrideSubscriptionID: '0812527d-6554-4e12-bd94-b5506834f83c'
+        backendAzureRmStorageAccountName: 'terraformstates24'
+        backendAzureRmContainerName: 'dev'
+        backendAzureRmKey: 'dev.terraform.tfstate'
     - task: TerraformTask@5
       inputs:
         provider: 'azurerm'
