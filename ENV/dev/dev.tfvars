@@ -1,1 +1,1 @@
-asd
+resourcegroup = "sanjay-dev123"
