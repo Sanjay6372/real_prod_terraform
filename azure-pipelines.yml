@@ -5,7 +5,7 @@ trigger:
 stages:
 - stage: prod
   displayName: Deploy STAGE
-  condition: eq(variables['Build.SourceBranchName'], 'prod')
+  condition: eq(variables['Build.SourceBranchName'], 'main')
   jobs:
   - job: terraform_validate
     pool:
