@@ -1,5 +1,5 @@
 module "resourcegroup" {
   source  = "../modules/resource"
-  any1    = var.groupname
+  any1    = var.dev-groupname
 }
 
