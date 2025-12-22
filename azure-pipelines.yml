@@ -4,9 +4,6 @@ trigger:
       - dev
       - main
 
-variables:
-  TF_VERSION: '2.0.79'
-
 stages:
 
 # =========================
@@ -25,9 +22,10 @@ stages:
 
     - task: TerraformInstaller@1
       inputs:
-        terraformVersion: $(TF_VERSION)
+        terraformVersion: 'latest'
 
     - script: |
+        export ARM_USE_MSI=true
         cd ENV/dev
         terraform init -reconfigure
         terraform plan 
@@ -54,15 +52,16 @@ stages:
 
           - task: TerraformInstaller@1
             inputs:
-              terraformVersion: $(TF_VERSION)
+              terraformVersion: 'latest'
 
           - script: |
+              export ARM_USE_MSI=true
               cd ENV/prod
-            terraform init -reconfigure
+              terraform init -reconfigure
               terraform plan 
             displayName: Terraform Plan PROD
 
           - script: |
               cd ENV/prod
-              terraform apply -auto-approve 
+              terraform apply -auto-approve
             displayName: Terraform Apply PROD
