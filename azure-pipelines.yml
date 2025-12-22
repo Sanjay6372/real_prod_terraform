@@ -4,8 +4,8 @@ trigger:
 
 stages:
 - stage: prod
-  displayName: Deploy STAGE
   condition: eq(variables['Build.SourceBranchName'], 'main')
+  displayName: Deploy prod
   jobs:
   - job: terraform_validate
     pool:
@@ -31,8 +31,8 @@ stages:
         environmentServiceNameAzureRM: 'Azure subscription 1(0812527d-6554-4e12-bd94-b5506834f83c)'
 
 - stage: dev
-  displayName: Deploy DEV
   condition: eq(variables['Build.SourceBranchName'], 'dev')
+  displayName: Deploy DEV
   jobs:
   - job: terraform_validate
     pool:
