@@ -10,5 +10,5 @@ terraform {
 # Configure the Microsoft Azure Provider
 provider "azurerm" {
   features {}
-  subscription_id = 0812527d-6554-4e12-bd94-b5506834f83c
+  subscription_id = "0812527d-6554-4e12-bd94-b5506834f83c"
 }
