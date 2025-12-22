@@ -1,9 +1,9 @@
 
 # # Resource Group
-# resource "azurerm_resource_group" "example" {
-#   name     = "example-resources"
-#   location = "West US2"
-# }
+resource "azurerm_resource_group" "example" {
+name     = "example-resources"
+location = "West US2"
+}
 
 # resource "azurerm_resource_group" "example1" {
 #   name     = var.any1
