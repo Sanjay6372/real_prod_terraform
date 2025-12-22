@@ -1,1 +1,1 @@
-resourcegroup = "sanjay-dev123"
+dev-groupname = "sanjay-dev123"
