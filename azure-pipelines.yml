@@ -3,6 +3,9 @@ trigger:
     include:
       - dev
       - main
+  paths:
+    include:
+      - ENV/**
 
 stages:
 

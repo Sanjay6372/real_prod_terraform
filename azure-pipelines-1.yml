@@ -1,0 +1,56 @@
+trigger: none
+
+pool:
+  name: mypool
+
+stages:
+- stage: DEV_DESTROY
+  displayName: destory DEV
+  jobs:
+  - job: terraform_dev
+    displayName: Terraform DEV
+    pool:
+      name: mypool
+    steps:
+    - checkout: self
+
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
+
+    - script: |
+        export ARM_USE_MSI=true
+        cd ENV/dev
+        terraform init -reconfigure
+        terraform destroy -auto-approve 
+      displayName: Terraform destory DEV
+
+
+      # =========================
+# PROD STAGE (APPROVAL)
+# =========================
+- stage: PROD
+  displayName: destory PROD
+  jobs:
+  - deployment: terraform_prod
+    displayName: Terraform PROD
+    environment: production   # Approval configured in UI
+    pool:
+      name: mypool
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+
+          - task: TerraformInstaller@1
+            inputs:
+              terraformVersion: 'latest'
+
+          - script: |
+              export ARM_USE_MSI=true
+              cd ENV/prod
+              terraform init -reconfigure
+              terraform destroy -auto-approve 
+            displayName: Terraform destory PROD
+
