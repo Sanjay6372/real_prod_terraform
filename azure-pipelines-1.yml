@@ -1,15 +1,56 @@
-
-
 trigger: none
 
 pool:
   name: mypool
 
-steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
+stages:
+- stage: DEV_DESTROY
+  displayName: destory DEV
+  jobs:
+  - job: terraform_dev
+    displayName: Terraform DEV
+    pool:
+      name: mypool
+    steps:
+    - checkout: self
 
-- script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
+
+    - script: |
+        export ARM_USE_MSI=true
+        cd ENV/dev
+        terraform init -reconfigure
+        terraform destroy -auto-approve 
+      displayName: Terraform destory DEV
+
+
+      # =========================
+# PROD STAGE (APPROVAL)
+# =========================
+- stage: PROD
+  displayName: destory PROD
+  jobs:
+  - deployment: terraform_prod
+    displayName: Terraform PROD
+    environment: production   # Approval configured in UI
+    pool:
+      name: mypool
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+
+          - task: TerraformInstaller@1
+            inputs:
+              terraformVersion: 'latest'
+
+          - script: |
+              export ARM_USE_MSI=true
+              cd ENV/prod
+              terraform init -reconfigure
+              terraform destroy -auto-approve 
+            displayName: Terraform destory PROD
+
